@@ -139,7 +139,9 @@
             </h2>
             <p class="text-white text-base md:text-2xl font-bold tracking-[0.5em] my-14 reveal active italic drop-shadow-lg">山口県下関市唯一の認可教習機関</p>
             <div class="flex flex-col sm:flex-row gap-8 justify-center items-center mb-16 reveal active px-4">
-                <a href="#schedule-section" class="w-full sm:w-80 bg-accent text-white py-6 rounded-full font-black text-2xl shadow-[0_20px_50px_rgba(0,162,255,0.4)] border-2 border-navy hover:bg-navy hover:scale-105 transition-all duration-300 italic flex items-center justify-center gap-3 group">受講申し込み <i class="fas fa-chevron-right text-lg group-hover:translate-x-1 transition"></i></a>
+                <div class="w-full sm:w-80 bg-slate-600/50 text-white/50 py-6 rounded-full font-black text-2xl border-2 border-slate-600 cursor-not-allowed italic flex items-center justify-center gap-3">
+    <i class="fas fa-lock"></i> 申込受付停止中
+</div>
                 <a href="#schedule-section" class="w-full sm:w-80 bg-white text-navy py-6 rounded-full font-black text-2xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] border-2 border-white hover:bg-navy hover:text-white hover:border-navy hover:scale-105 transition-all duration-300 italic flex items-center justify-center gap-3 group"><i class="fas fa-calendar-alt text-lg"></i> 講習日程表</a>
             </div>
             <div id="hp-news-list" class="max-w-xl mx-auto reveal active opacity-90"></div>
@@ -167,13 +169,13 @@
 
                 <div class="grid grid-cols-1 gap-6 reveal text-left">
                     <!-- 受講申し込み：背景を濃紺(navy)に、文字を白に強制 -->
-                    <a href="#schedule-section" class="group bg-[#001a33] p-10 md:p-12 rounded-[2.5rem] shadow-2xl hover:bg-accent transition-all duration-500 flex justify-between items-center border-4 border-[#001a33]">
-                        <div class="text-left">
-                            <h4 class="text-3xl md:text-4xl font-[900] mb-2 italic text-white">受講申し込み</h4>
-                            <p class="text-xs md:text-sm font-black text-sky-400 uppercase tracking-widest italic">WEB予約・資料請求はこちら</p>
-                        </div>
-                        <i class="fas fa-edit text-4xl text-white opacity-40"></i>
-                    </a>
+                <div class="group bg-slate-200 p-10 md:p-12 rounded-[2.5rem] flex justify-between items-center border-4 border-slate-300 opacity-70">
+                    <div class="text-left">
+                        <h4 class="text-3xl md:text-4xl font-[900] mb-2 italic text-slate-500">WEB申込停止中</h4>
+                        <p class="text-xs md:text-sm font-black text-slate-400 uppercase tracking-widest italic">システムメンテナンス中</p>
+                    </div>
+                    <i class="fas fa-user-shield text-4xl text-slate-300"></i>
+                </div>
 
                     <!-- 講習カレンダー：背景を薄い水色に -->
                     <a href="#schedule-section" class="group bg-sky-50 p-10 md:p-12 rounded-[2.5rem] border-4 border-sky-100 shadow-xl hover:bg-white hover:border-accent transition-all duration-500 flex justify-between items-center">
@@ -552,26 +554,15 @@
                 statusLabel = `<span class="bg-sky-100 text-[#001a33] px-6 py-2 rounded-full text-base font-black border border-sky-200 shadow-sm text-center font-en">残り ${avail} 席</span>`;
             }
               // 修正版：リンク先を最新の apply.html 仕様に合わせる
-            let actionBtn = `<div class="flex flex-col gap-3">`;
-            if (avail <= 0 && diffDays > 7) {
-                actionBtn += `
-                    <a href="apply.html?course=${encodeURIComponent(item.name)}&date=${encodeURIComponent(item.date)}&status=waiting&mode=simple" class="bg-amber-600 text-white px-8 py-4 rounded-2xl text-base text-center font-[900] border-2 border-amber-600 hover:bg-[#001a33] transition-all italic flex items-center justify-center gap-2 shadow-lg">
-                        <i class="fas fa-hourglass-half text-lg"></i>
-                        <span>キャンセル待ちを希望する</span>
-                    </a>`;
-            } else if (diffDays <= 7) {
-                actionBtn += `<p class="text-[10px] text-slate-400 font-bold italic text-center">※受付期間を終了しました</p>`;
-            } else {
-                const isSimpleOnly = item.name.includes("11H") || item.name.includes("１１Ｈ") || item.name.includes("テールゲート") || item.name.includes("フルハーネス");
-                if (isSimpleOnly) {
-                    actionBtn += `<a href="apply.html?course=${encodeURIComponent(item.name)}&date=${encodeURIComponent(item.date)}&mode=simple" class="bg-[#001a33] text-white px-8 py-4 rounded-2xl text-base text-center font-[900] border-2 border-[#001a33] hover:bg-accent transition-all italic flex items-center justify-center gap-2"><span>まずは仮予約（席確保）</span></a>`;
-                } else {
-                    actionBtn += `
-                        <a href="apply.html?course=${encodeURIComponent(item.name)}&date=${encodeURIComponent(item.date)}&mode=full" class="bg-[#00a2ff] text-white px-8 py-4 rounded-2xl text-base text-center font-[900] border-2 border-[#00a2ff] hover:bg-[#001a33] transition-all italic flex items-center justify-center gap-2"><span>Webで本申し込み</span></a>
-                        <a href="apply.html?course=${encodeURIComponent(item.name)}&date=${encodeURIComponent(item.date)}&mode=simple" class="bg-[#001a33] text-white px-8 py-4 rounded-2xl text-[12px] text-center font-[900] border-2 border-[#001a33] hover:bg-accent transition-all italic flex items-center justify-center gap-2"><span>まずは仮予約（席確保）</span></a>`;
-                }
-            }
-            actionBtn += `</div>`;  
+            let actionBtn = `
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 text-center">
+                    <span class="text-slate-500 font-bold text-sm italic">
+                        <i class="fas fa-user-lock mr-1"></i> WEB申込停止中
+                    </span>
+                    <p class="text-[10px] text-slate-400 mt-1 leading-tight font-bold">
+                        年内の受付は終了しました。<br>新年は1月5日より再開いたします。
+                    </p>
+                </div>`;
             
             // スマホ用カード：どんな時も絶対に消えないよう style 属性で固定
            mobileHtml += `
